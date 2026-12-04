@@ -101,7 +101,7 @@ nums = [
     ("181,000", "US jobless claims, record low"),
     ("20:14 UTC", "Clipper closest approach"),
     ("3,915", "Nepal missing declared dead"),
-    ("5", "year-old drowns in Gaza"),
+    ("38°C", "Sydney tops 38°C"),
 ]
 d.rectangle([0, 96, W, 142], fill=NAVY2)
 d.text((12, 106), "THURSDAY", font=font(SANS_B, 12), fill=GOLD)
@@ -416,12 +416,48 @@ def sc_boat(d, x, y, w, h):
     d.ellipse([x + w - 42, y + h - 62, x + w - 18, y + h - 38], outline=(220, 60, 50), width=4)
     d.ellipse([x + 14, y + 12, x + 34, y + 32], outline=(220, 60, 50), width=3)
 
+
+def sc_pope(d, x, y, w, h):
+    scene_box(d, x, y, w, h, (200, 215, 235))  # pale sky
+    d.rectangle([x, y + h - 18, x + w, y + h], fill=(120, 140, 100))
+    # church: nave + tower + cross
+    bx = x + w * 0.2
+    d.rectangle([bx, y + h - 58, bx + w * 0.5, y + h - 18], fill=(235, 228, 210))
+    d.polygon([(bx - 4, y + h - 58), (bx + w * 0.25, y + h - 80),
+               (bx + w * 0.5 + 4, y + h - 58)], fill=(200, 90, 70))
+    d.rectangle([bx + w * 0.52, y + h - 72, bx + w * 0.62, y + h - 18], fill=(225, 218, 200))
+    d.rectangle([bx + w * 0.55, y + h - 88, bx + w * 0.59, y + h - 72], fill=(200, 90, 70))
+    d.rectangle([bx + w * 0.53, y + h - 84, bx + w * 0.61, y + h - 80], fill=(200, 90, 70))
+    d.ellipse([bx + w * 0.2, y + h - 48, bx + w * 0.3, y + h - 28], fill=(90, 120, 160))
+    # candles, right
+    for cx in [x + w - 34, x + w - 22]:
+        d.rectangle([cx, y + h - 34, cx + 6, y + h - 18], fill=(245, 240, 220))
+        d.ellipse([cx + 1, y + h - 42, cx + 5, y + h - 34], fill=(250, 200, 60))
+    d.ellipse([x + 12, y + 10, x + 36, y + 34], fill=(250, 230, 170))
+
+
+def sc_brazil(d, x, y, w, h):
+    scene_box(d, x, y, w, h, (180, 205, 230))  # Brasilia sky
+    d.rectangle([x, y + h - 14, x + w, y + h], fill=(90, 130, 80))
+    # congress: two domes + twin towers
+    bx = x + w * 0.14
+    d.rectangle([bx, y + h - 34, bx + w * 0.72, y + h - 14], fill=(240, 238, 230))
+    d.ellipse([bx + 6, y + h - 56, bx + w * 0.3, y + h - 30], fill=(240, 238, 230))
+    d.ellipse([bx + w * 0.42, y + h - 62, bx + w * 0.66, y + h - 30], fill=(240, 238, 230))
+    d.rectangle([bx + w * 0.3, y + h - 70, bx + w * 0.36, y + h - 14], fill=(230, 228, 220))
+    d.rectangle([bx + w * 0.38, y + h - 70, bx + w * 0.44, y + h - 14], fill=(230, 228, 220))
+    for i in range(5):
+        cx = bx + 8 + i * ((w * 0.72 - 16) // 5)
+        d.rectangle([cx, y + h - 32, cx + 6, y + h - 16], fill=(200, 198, 190))
+    d.rectangle([x + 10, y + 10, x + 40, y + 26], fill=(0, 130, 60))
+    d.rectangle([x + 10, y + 26, x + 40, y + 42], fill=(255, 210, 0))
+
 SCENES = {
     "mall": sc_mall, "train": sc_train, "clipper": sc_clipper, "tower": sc_tower,
     "capitol": sc_capitol, "parliament": sc_parliament, "nepal": sc_nepal,
     "quake": sc_quake, "haiti": sc_haiti, "court": sc_court, "jets": sc_jets,
     "ships": sc_ships, "market": sc_market, "elnino": sc_elnino, "eu": sc_eu,
-    "gaza": sc_gaza, "boat": sc_boat,
+    "gaza": sc_gaza, "boat": sc_boat, "pope": sc_pope, "brazil": sc_brazil,
 }
 
 # ------------------------------------------------------------- card content
@@ -441,10 +477,10 @@ HEROES = [
 ]
 
 GRID = [
-    dict(n=4, scene="tower", kicker="SAUDI ARABIA", tag="4 INJURED",
-         head="Houthi missile debris hits Riyadh tower",
-         deck="Cruise missile intercepted over the capital; an office block is hit.",
-         src="AL JAZEERA · ARN NEWS", status="CONFIRMED"),
+    dict(n=4, scene="brazil", kicker="BRAZIL", tag="ENACTED",
+         head="Brazil adds public security to its constitution",
+         deck="Congress enacts amendment; Alckmin to lead new security ministry.",
+         src="EXAME · BAND", status="CONFIRMED"),
     dict(n=5, scene="capitol", kicker="UNITED STATES · TECH", tag="10:00 ET",
          head="Nvidia's Huang faces Senate on chips",
          deck="Banking Committee asks if AI chips slipped past export curbs.",
@@ -457,10 +493,10 @@ GRID = [
          head="Nepal declares 3,915 flood missing dead",
          deck="Missing since the August floods are declared dead; toll now 5,366.",
          src="KYODO · RNZ", status="REPORTED"),
-    dict(n=8, scene="quake", kicker="AUSTRALIA · SCIENCE", tag="M5.3",
-         head="M5.3 quake shakes Mackay, Queensland",
-         deck="Offshore 5 km deep; homes cracked, buildings shook this afternoon.",
-         src="ABC AUSTRALIA", status="CONFIRMED"),
+    dict(n=8, scene="pope", kicker="VATICAN · WEST BANK", tag="LEO XIV",
+         head="Pope condemns West Bank church attacks",
+         deck="Calls Taybeh church arson 'racist and anti-Christian'.",
+         src="AP · VATICAN NEWS", status="CONFIRMED"),
     dict(n=9, scene="elnino", kicker="CLIMATE", tag="STRONGEST",
          head="UN: this El Niño is the strongest on record",
          deck="WMO expects it to peak in Dec or Jan and last to at least March 2027.",
@@ -553,9 +589,9 @@ ALSO = [
     ("LEBANON", "Hezbollah supporters protest in Beirut again", "REUTERS"),
     ("SENEGAL", "Navy rescues 1,350 migrants from nine boats", "AFRICANEWS"),
     ("DR CONGO", "Drone attacks overwhelm hospital in the east", "AFRICANEWS"),
-    ("ETHIOPIA", "Charter change could make Abiy president", "AFRICANEWS"),
-    ("ITALY", "50-vehicle pile-up on highway near Verona", "AFRICANEWS"),
-    ("CAMEROON", "IOM ends support for US deportees to Cameroon", "AFRICANEWS"),
+    ("AUSTRALIA", "Sydney tops 38°C as heatwave hits the south", "WEATHERNEWS"),
+    ("AUSTRALIA", "M5.3 quake shakes Mackay, Queensland", "ABC AUSTRALIA"),
+    ("SAUDI ARABIA", "Houthi missile debris hits Riyadh tower", "AL JAZEERA"),
     ("WEST AFRICA", "ECOWAS faces $873m shortfall", "AFRICANEWS"),
     ("HAITI", "Salvadoran troops move on Haiti's gangs", "REUTERS"),
     ("SOUTH KOREA", "Kim Keon Hee 5-year term upheld", "KOREA TIMES"),
@@ -590,7 +626,7 @@ d.text((16, 898), "DATE CHECK — THESE ARE NOT 3 DECEMBER", font=font(SANS_B, 1
 dc = ("Spain voted 29 Nov  ·  Buffett dies at 96 — 1 Dec  ·  Estonia shuts Russia crossings — 1 Dec  ·  "
       "Duterte ICC trial opens — 30 Nov  ·  Kharkiv bus-station strike — 2 Dec  ·  MLB lockout — 2 Dec  ·  "
       "November past 2°C — 1 Dec  ·  Epstein bill passes Senate — 2 Dec  ·  "
-      "Pope condemns West Bank attacks — 2 Dec  ·  Lebanon UN war crimes report — 1 Dec")
+      "Lebanon UN war crimes report — 1 Dec  ·  California storm — 1–2 Dec")
 text_block(d, 16, 916, W - 32, dc, font(SANS, 11), (70, 30, 30), leading=15, max_lines=3)
 
 # ------------------------------------------------------------------- footer
