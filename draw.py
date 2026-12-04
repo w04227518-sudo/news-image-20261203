@@ -90,18 +90,18 @@ right = "31 STORIES  ·  13 REGIONS  ·  EVERY STORY SOURCED"
 d.text((W - 16 - d.textlength(right, font=font(SANS_B, 12)), 11), right,
        font=font(SANS_B, 12), fill=(200, 205, 220))
 d.text((14, 26), "Thursday 3 December 2026", font=font(SERIF, 52), fill=(255, 255, 255))
-sub = "Kyiv mall strike kills 4  ·  Kim heads home  ·  Clipper flies by Earth tonight"
+sub = "Kyiv counts 25 dead  ·  Kim heads home  ·  Clipper flies by Earth tonight"
 d.text((16, 80), sub, font=font(SANS, 14), fill=(190, 198, 214))
 d.rectangle([0, 94, W, 96], fill=RED)
 
 # ------------------------------------------------------------- numbers bar
 nums = [
-    ("4", "killed in Kyiv mall strike"),
+    ("25", "killed across Ukraine"),
+    ("224", "feared dead off Mauritania"),
     ("181,000", "US jobless claims, record low"),
-    ("3,915", "Nepal missing declared dead"),
     ("20:14 UTC", "Clipper closest approach"),
-    ("5.3", "quake off Mackay"),
-    ("−11%", "Salesforce pre-market"),
+    ("3,915", "Nepal missing declared dead"),
+    ("5", "year-old drowns in Gaza"),
 ]
 d.rectangle([0, 96, W, 142], fill=NAVY2)
 d.text((12, 106), "THURSDAY", font=font(SANS_B, 12), fill=GOLD)
@@ -120,7 +120,7 @@ d.text((12, 150), "THE DAY IN UTC", font=font(SANS_B, 11), fill=RED)
 tl = [
     ("00:19", "Kim heads home"),
     ("04:30", "Mackay quake"),
-    ("11:34", "Kyiv mall strike"),
+    ("11:34", "Kyiv toll reported"),
     ("13:30", "US jobless claims"),
     ("15:00", "Huang testifies"),
     ("20:14", "Clipper flyby"),
@@ -344,19 +344,92 @@ def sc_market(d, x, y, w, h):
     d.ellipse([x + 34, y + 8, x + 66, y + 28], fill=(120, 190, 240))
     d.ellipse([x + 24, y + 18, x + 56, y + 38], fill=(70, 140, 200))
 
+
+def sc_elnino(d, x, y, w, h):
+    scene_box(d, x, y, w, h, (16, 24, 52))  # night ocean
+    d.ellipse([x + w * 0.22, y + h * 0.18, x + w * 0.78, y + h * 0.95], fill=(40, 90, 160))
+    d.ellipse([x + w * 0.3, y + h * 0.28, x + w * 0.7, y + h * 0.6], fill=(220, 110, 50))
+    d.ellipse([x + w * 0.36, y + h * 0.34, x + w * 0.64, y + h * 0.54], fill=(240, 170, 60))
+    d.arc([x + w * 0.22, y + h * 0.18, x + w * 0.78, y + h * 0.95], 200, 340,
+          fill=(140, 190, 235), width=2)
+    # thermometer, right
+    tx = x + w - 26
+    d.rectangle([tx, y + 10, tx + 12, y + h - 14], fill=(240, 240, 240))
+    d.ellipse([tx - 5, y + h - 26, tx + 17, y + h - 4], fill=(220, 60, 50))
+    d.rectangle([tx + 4, y + 16, tx + 8, y + h - 16], fill=(220, 60, 50))
+    for i in range(3):
+        wx = x + 12 + i * 10
+        d.line([wx, y + h - 12, wx + 4, y + h - 26], fill=(240, 140, 60), width=2)
+
+
+def sc_eu(d, x, y, w, h):
+    scene_box(d, x, y, w, h, (24, 44, 92))  # EU blue
+    cx, cy = x + w * 0.32, y + h * 0.5
+    for i in range(12):
+        import math
+        a = i * math.pi / 6 - math.pi / 2
+        sx = cx + 44 * math.cos(a)
+        sy = cy + 40 * math.sin(a)
+        d.ellipse([sx - 3, sy - 3, sx + 3, sy + 3], fill=(250, 210, 60))
+    # passport / visa stamp, right
+    px = x + w * 0.62
+    d.rectangle([px, y + 12, px + 62, y + h - 12], fill=(240, 238, 230))
+    d.rectangle([px + 6, y + 18, px + 56, y + 30], fill=(24, 44, 92))
+    d.text((px + 10, y + 21), "VISA", font=font(SANS_B, 9), fill=(255, 255, 255))
+    d.line([px + 6, y + 40, px + 56, y + 40], fill=(180, 180, 170), width=1)
+    d.line([px + 6, y + 50, px + 56, y + 50], fill=(180, 180, 170), width=1)
+    d.ellipse([px + 18, y + 56, px + 44, y + 78], outline=(176, 32, 32), width=3)
+    d.line([px + 24, y + 62, px + 38, y + 72], fill=(176, 32, 32), width=3)
+    d.line([px + 38, y + 62, px + 24, y + 72], fill=(176, 32, 32), width=3)
+
+
+def sc_gaza(d, x, y, w, h):
+    scene_box(d, x, y, w, h, (120, 140, 165))  # storm grey
+    for i in range(14):
+        rx = x + 10 + (i * 37) % (w - 20)
+        ry = y + 6 + (i * 23) % 30
+        d.line([rx, ry, rx - 3, ry + 12], fill=(200, 215, 235), width=2)
+    d.rectangle([x, y + h - 30, x + w, y + h], fill=(70, 110, 150))
+    d.arc([x + 4, y + h - 42, x + w * 0.4, y + h - 14], 180, 360, fill=(220, 240, 250), width=3)
+    d.arc([x + w * 0.5, y + h - 40, x + w - 4, y + h - 12], 180, 360, fill=(220, 240, 250), width=3)
+    for tx in [14, 78, 138]:
+        d.polygon([(x + tx, y + h - 30), (x + tx + 26, y + h - 62),
+                   (x + tx + 52, y + h - 30)], fill=(210, 200, 170))
+        d.polygon([(x + tx + 26, y + h - 62), (x + tx + 26, y + h - 70),
+                   (x + tx + 30, y + h - 62)], fill=(120, 90, 60))
+    d.ellipse([x + w - 34, y + 8, x + w - 12, y + 30], fill=(245, 220, 130))
+
+
+def sc_boat(d, x, y, w, h):
+    scene_box(d, x, y, w, h, (150, 185, 215))  # pale sea sky
+    d.ellipse([x + w - 36, y + 10, x + w - 12, y + 34], fill=(250, 230, 170))
+    d.rectangle([x, y + h - 34, x + w, y + h], fill=(40, 95, 135))
+    d.arc([x + 6, y + h - 46, x + w * 0.4, y + h - 16], 180, 360, fill=(220, 240, 250), width=3)
+    d.arc([x + w * 0.55, y + h - 44, x + w - 6, y + h - 14], 180, 360, fill=(220, 240, 250), width=3)
+    # wooden pirogue
+    hx = x + w * 0.18
+    d.polygon([(hx, y + h - 48), (hx + w * 0.64, y + h - 48),
+               (hx + w * 0.58, y + h - 30), (hx + w * 0.06, y + h - 30)], fill=(150, 105, 60))
+    for i in range(7):
+        px = hx + 12 + i * 18
+        d.ellipse([px, y + h - 62, px + 10, y + h - 52], fill=(60, 50, 45))
+    d.ellipse([x + w - 42, y + h - 62, x + w - 18, y + h - 38], outline=(220, 60, 50), width=4)
+    d.ellipse([x + 14, y + 12, x + 34, y + 32], outline=(220, 60, 50), width=3)
+
 SCENES = {
     "mall": sc_mall, "train": sc_train, "clipper": sc_clipper, "tower": sc_tower,
     "capitol": sc_capitol, "parliament": sc_parliament, "nepal": sc_nepal,
     "quake": sc_quake, "haiti": sc_haiti, "court": sc_court, "jets": sc_jets,
-    "ships": sc_ships, "market": sc_market,
+    "ships": sc_ships, "market": sc_market, "elnino": sc_elnino, "eu": sc_eu,
+    "gaza": sc_gaza, "boat": sc_boat,
 }
 
 # ------------------------------------------------------------- card content
 HEROES = [
-    dict(n=1, scene="mall", kicker="UKRAINE · WAR", tag="4 KILLED",
-         head="Kyiv mall strike kills 4 in new Russian attack",
-         deck="CCTV catches the blast at the Obolon mall in Kyiv.",
-         src="REUTERS · AFRICANEWS", status="CONFIRMED"),
+    dict(n=1, scene="mall", kicker="UKRAINE · WAR", tag="25 KILLED",
+         head="Ukraine counts 25 dead from Wednesday's strikes",
+         deck="German embassy and National Opera hit in Kyiv; 90+ hurt. Thursday: an Obolon mall strike kills 4 more.",
+         src="BBC · REUTERS", status="CONFIRMED"),
     dict(n=2, scene="train", kicker="CHINA · NORTH KOREA", tag="VISIT ENDS",
          head="Kim Jong Un ends China state visit, heads home",
          deck="Expected back Thursday after talks with Xi.",
@@ -388,22 +461,22 @@ GRID = [
          head="M5.3 quake shakes Mackay, Queensland",
          deck="Offshore 5 km deep; homes cracked, buildings shook this afternoon.",
          src="ABC AUSTRALIA", status="CONFIRMED"),
-    dict(n=9, scene="haiti", kicker="HAITI · SECURITY", tag="TROOPS IN",
-         head="Salvadoran troops move on Haiti's gangs",
-         deck="Push to retake gang-held ground near Port-au-Prince.",
-         src="REUTERS", status="REPORTED"),
-    dict(n=10, scene="court", kicker="SOUTH KOREA · JUSTICE", tag="5 YEARS",
-         head="Kim Keon Hee 5-year term upheld",
-         deck="Supreme Court finalises 5 years for gifts-for-favours; 9 in all.",
-         src="KOREA TIMES", status="OFFICIAL"),
-    dict(n=11, scene="jets", kicker="EAST ASIA · SECURITY", tag="AIR PATROLS",
-         head="Japan rejects China's East China Sea claims",
-         deck="Beijing sends H-6 bomber and spy planes; Tokyo scrambles jets.",
-         src="HINDUSTAN TIMES", status="REPORTED"),
-    dict(n=12, scene="ships", kicker="CAMBODIA · SANCTIONS", tag="3 SEIZED",
-         head="Cambodia seizes 3 ships with N. Korean cargo",
-         deck="Vessels held over UN sanctions breaches, US document says.",
-         src="KOREA HERALD · KYODO", status="REPORTED"),
+    dict(n=9, scene="elnino", kicker="CLIMATE", tag="STRONGEST",
+         head="UN: this El Niño is the strongest on record",
+         deck="WMO expects it to peak in Dec or Jan and last to at least March 2027.",
+         src="WMO · RFI", status="OFFICIAL"),
+    dict(n=10, scene="eu", kicker="EUROPE", tag="8 STEPS",
+         head="EU ministers agree to squeeze Russian visas",
+         deck="Eight steps target non-essential travel, tourism included.",
+         src="KYIV INDEPENDENT", status="CONFIRMED"),
+    dict(n=11, scene="gaza", kicker="GAZA · STORM", tag="BOY DROWNS",
+         head="Winter storm floods Gaza's tent camps",
+         deck="A boy of five drowned and 22,500 tents damaged, officials say.",
+         src="AL JAZEERA", status="REPORTED"),
+    dict(n=12, scene="boat", kicker="AFRICA · MIGRATION", tag="224 FEARED",
+         head="Up to 224 feared dead off Mauritania",
+         deck="~395 from Senegal for the Canaries; 171 survived. Toll disputed.",
+         src="BBC · IOM", status="REPORTED"),
     dict(n=13, scene="market", kicker="MARKETS", tag="−11%",
          head="Salesforce sinks on weak outlook",
          deck="Shares slide pre-market after soft Q4 guidance; AI stocks sold.",
@@ -484,11 +557,11 @@ ALSO = [
     ("ITALY", "50-vehicle pile-up on highway near Verona", "AFRICANEWS"),
     ("CAMEROON", "IOM ends support for US deportees to Cameroon", "AFRICANEWS"),
     ("WEST AFRICA", "ECOWAS faces $873m shortfall", "AFRICANEWS"),
-    ("UGANDA", "State funeral set for singer Jose Chameleone", "AFRICANEWS"),
-    ("NIGERIA", "Cost crisis pushes ex-banker to street trading", "AFRICANEWS"),
-    ("FRANCE", "French Guiana descendant seeks return of remains", "AFRICANEWS"),
-    ("LONDON", "Giant 9-metre Sun lights up University College", "AFRICANEWS"),
-    ("UN", "International Day of Persons with Disabilities", "UN"),
+    ("HAITI", "Salvadoran troops move on Haiti's gangs", "REUTERS"),
+    ("SOUTH KOREA", "Kim Keon Hee 5-year term upheld", "KOREA TIMES"),
+    ("EAST ASIA", "Japan rejects China's East China Sea claims", "HINDUSTAN TIMES"),
+    ("CAMBODIA", "3 ships seized with N. Korean cargo", "KOREA HERALD"),
+    ("UKRAINE", "Kyiv mall strike kills 4 in new attack", "REUTERS"),
 ]
 d.text((312, 750), "ALSO ON THURSDAY 3 DECEMBER", font=font(SANS_B, 12), fill=RED)
 d.text((W - 16 - d.textlength("18 MORE", font=font(SANS_B, 11)), 751),
@@ -514,11 +587,10 @@ for i, (place, item, src) in enumerate(ALSO):
 # -------------------------------------------------------------- DATE CHECK
 d.rectangle([8, 892, W - 8, 972], outline=RED, width=2, fill=(255, 246, 246))
 d.text((16, 898), "DATE CHECK — THESE ARE NOT 3 DECEMBER", font=font(SANS_B, 11), fill=RED)
-dc = ("Kyiv 25 killed, embassy hit — 2 Dec  ·  Mauritania boat, 220+ dead — 1 Dec  ·  "
-      "November past 2°C — 1 Dec  ·  Pope condemns West Bank attacks — 2 Dec  ·  "
-      "California storm — 1–2 Dec  ·  Epstein bill passes Senate — 2 Dec  ·  "
-      "Lebanon UN war crimes report — 1 Dec  ·  Iran blockade vow — 2 Dec  ·  "
-      "Buffett dies at 96 — 1 Dec  ·  Gaza tents flooded — 2 Dec")
+dc = ("Spain voted 29 Nov  ·  Buffett dies at 96 — 1 Dec  ·  Estonia shuts Russia crossings — 1 Dec  ·  "
+      "Duterte ICC trial opens — 30 Nov  ·  Kharkiv bus-station strike — 2 Dec  ·  MLB lockout — 2 Dec  ·  "
+      "November past 2°C — 1 Dec  ·  Epstein bill passes Senate — 2 Dec  ·  "
+      "Pope condemns West Bank attacks — 2 Dec  ·  Lebanon UN war crimes report — 1 Dec")
 text_block(d, 16, 916, W - 32, dc, font(SANS, 11), (70, 30, 30), leading=15, max_lines=3)
 
 # ------------------------------------------------------------------- footer
