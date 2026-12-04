@@ -452,12 +452,35 @@ def sc_brazil(d, x, y, w, h):
     d.rectangle([x + 10, y + 10, x + 40, y + 26], fill=(0, 130, 60))
     d.rectangle([x + 10, y + 26, x + 40, y + 42], fill=(255, 210, 0))
 
+
+def sc_temp(d, x, y, w, h):
+    scene_box(d, x, y, w, h, (14, 20, 44))  # dark data panel
+    # bar chart: monthly anomalies rising to +2°C
+    bars = [0.35, 0.42, 0.38, 0.5, 0.46, 0.55, 0.62, 0.58, 0.72, 0.8, 0.88, 1.0]
+    bw = (w - 24) // len(bars)
+    base = y + h - 14
+    for i, frac in enumerate(bars):
+        bx = x + 12 + i * bw
+        bh = int((h - 30) * frac)
+        col = (230, 90, 60) if i >= 10 else (220, 160, 60)
+        d.rectangle([bx, base - bh, bx + bw - 3, base], fill=col)
+    # +2°C threshold line
+    ly = base - int((h - 30) * 0.88)
+    d.line([x + 8, ly, x + w - 8, ly], fill=(255, 255, 255), width=2)
+    d.text((x + 10, ly - 14), "+2°C", font=font(SANS_B, 10), fill=(255, 255, 255))
+    # thermometer, right
+    tx = x + w - 22
+    d.rectangle([tx, y + 8, tx + 10, y + h - 12], fill=(240, 240, 240))
+    d.ellipse([tx - 4, y + h - 22, tx + 14, y + h - 4], fill=(220, 60, 50))
+    d.rectangle([tx + 3, y + 14, tx + 7, y + h - 14], fill=(220, 60, 50))
+
 SCENES = {
     "mall": sc_mall, "train": sc_train, "clipper": sc_clipper, "tower": sc_tower,
     "capitol": sc_capitol, "parliament": sc_parliament, "nepal": sc_nepal,
     "quake": sc_quake, "haiti": sc_haiti, "court": sc_court, "jets": sc_jets,
     "ships": sc_ships, "market": sc_market, "elnino": sc_elnino, "eu": sc_eu,
     "gaza": sc_gaza, "boat": sc_boat, "pope": sc_pope, "brazil": sc_brazil,
+    "temp": sc_temp,
 }
 
 # ------------------------------------------------------------- card content
@@ -477,10 +500,10 @@ HEROES = [
 ]
 
 GRID = [
-    dict(n=4, scene="brazil", kicker="BRAZIL", tag="ENACTED",
-         head="Brazil adds public security to its constitution",
-         deck="Congress enacts amendment; Alckmin to lead new security ministry.",
-         src="EXAME · BAND", status="CONFIRMED"),
+    dict(n=4, scene="court", kicker="SOUTH KOREA · JUSTICE", tag="5 YEARS",
+         head="Kim Keon Hee 5-year term upheld",
+         deck="Supreme Court finalises 5 years for gifts-for-favours; 9 in all.",
+         src="KOREA TIMES", status="OFFICIAL"),
     dict(n=5, scene="capitol", kicker="UNITED STATES · TECH", tag="10:00 ET",
          head="Nvidia's Huang faces Senate on chips",
          deck="Banking Committee asks if AI chips slipped past export curbs.",
@@ -501,10 +524,10 @@ GRID = [
          head="UN: this El Niño is the strongest on record",
          deck="WMO expects it to peak in Dec or Jan and last to at least March 2027.",
          src="WMO · RFI", status="OFFICIAL"),
-    dict(n=10, scene="eu", kicker="EUROPE", tag="8 STEPS",
-         head="EU ministers agree to squeeze Russian visas",
-         deck="Eight steps target non-essential travel, tourism included.",
-         src="KYIV INDEPENDENT", status="CONFIRMED"),
+    dict(n=10, scene="temp", kicker="GLOBAL · CLIMATE", tag="+2°C",
+         head="November is first month past 2°C of warming",
+         deck="AFP analysis of Copernicus data; daily record of 2.24°C above 1850–1900 on 23 November.",
+         src="AFP · COPERNICUS", status="REPORTED"),
     dict(n=11, scene="gaza", kicker="GAZA · STORM", tag="BOY DROWNS",
          head="Winter storm floods Gaza's tent camps",
          deck="A boy of five drowned and 22,500 tents damaged, officials say.",
@@ -584,18 +607,18 @@ ALSO = [
     ("US COURT", "Supreme Court rejects Maine vaccine challenge", "NPR"),
     ("CHESS", "Gukesh–Sindarov Game 8 drawn; Sindarov leads 5–3", "CHESSWORLD.NET"),
     ("SPORT", "U-17 World Cup: Morocco, Mali, Senegal advance", "AFRICANEWS"),
-    ("HAITI", "New hospital wing opens in Port-au-Prince", "AFRICANEWS"),
+    ("US SENATE", "Epstein files bill passes unanimously", "AP"),
     ("SUDAN", "Sudan welcomes UAE's exit from Quad peace group", "AL JAZEERA"),
-    ("LEBANON", "Hezbollah supporters protest in Beirut again", "REUTERS"),
+    ("LEBANON", "UN: war crimes in Lebanon, both sides", "UN · OHCHR"),
     ("SENEGAL", "Navy rescues 1,350 migrants from nine boats", "AFRICANEWS"),
     ("DR CONGO", "Drone attacks overwhelm hospital in the east", "AFRICANEWS"),
     ("AUSTRALIA", "Sydney tops 38°C as heatwave hits the south", "WEATHERNEWS"),
     ("AUSTRALIA", "M5.3 quake shakes Mackay, Queensland", "ABC AUSTRALIA"),
     ("SAUDI ARABIA", "Houthi missile debris hits Riyadh tower", "AL JAZEERA"),
-    ("WEST AFRICA", "ECOWAS faces $873m shortfall", "AFRICANEWS"),
+    ("US WEATHER", "California storm eases after deadly floods", "BLOOMBERG"),
     ("HAITI", "Salvadoran troops move on Haiti's gangs", "REUTERS"),
-    ("SOUTH KOREA", "Kim Keon Hee 5-year term upheld", "KOREA TIMES"),
-    ("EAST ASIA", "Japan rejects China's East China Sea claims", "HINDUSTAN TIMES"),
+    ("BRAZIL", "Brazil adds public security to constitution", "EXAME"),
+    ("EUROPE", "EU ministers agree to squeeze Russian visas", "KYIV INDEPENDENT"),
     ("CAMBODIA", "3 ships seized with N. Korean cargo", "KOREA HERALD"),
     ("UKRAINE", "Kyiv mall strike kills 4 in new attack", "REUTERS"),
 ]
@@ -625,8 +648,7 @@ d.rectangle([8, 892, W - 8, 972], outline=RED, width=2, fill=(255, 246, 246))
 d.text((16, 898), "DATE CHECK — THESE ARE NOT 3 DECEMBER", font=font(SANS_B, 11), fill=RED)
 dc = ("Spain voted 29 Nov  ·  Buffett dies at 96 — 1 Dec  ·  Estonia shuts Russia crossings — 1 Dec  ·  "
       "Duterte ICC trial opens — 30 Nov  ·  Kharkiv bus-station strike — 2 Dec  ·  MLB lockout — 2 Dec  ·  "
-      "November past 2°C — 1 Dec  ·  Epstein bill passes Senate — 2 Dec  ·  "
-      "Lebanon UN war crimes report — 1 Dec  ·  California storm — 1–2 Dec")
+      "Iran blockade vow — 2 Dec  ·  Sri Lanka floods — 2 Dec  ·  Hormuz tanker hit — 2 Dec")
 text_block(d, 16, 916, W - 32, dc, font(SANS, 11), (70, 30, 30), leading=15, max_lines=3)
 
 # ------------------------------------------------------------------- footer
